@@ -288,19 +288,21 @@ def layout(title, desc, slug, body_html, canonical, schema_extra=""):
 {schema_extra}
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <a href="/" class="logo"><strong>{BRAND}</strong> · Salud prostática natural</a>
-    <a href="/" class="cta" style="padding:.5rem 1rem;font-size:.9rem">Inicio</a>
+<header class="site">
+  <div class="container row">
+    <a href="/" class="logo">[ {BRAND.upper()} ]</a>
+    <a href="/#pedido" class="btn">Hacer pedido</a>
   </div>
 </header>
 <nav class="main" aria-label="Navegación principal"><ul>{nav}</ul></nav>
-<main><div class="inner">
+<main class="article"><div class="inner">
 {body_html}
 <aside class="related"><strong>Sigue leyendo:</strong><ul>{rel_html}</ul></aside>
 </div></main>
-<footer>
-  © {YEAR} {BRAND} · Información con fines educativos · Consulta siempre a un profesional de la salud · <a href="/sitemap.xml">Sitemap</a>
+<footer class="site">
+  <div class="container">
+    <p>© {YEAR} {BRAND} · Información con fines educativos · Consulta siempre a un profesional de la salud · <a href="/sitemap.xml">Sitemap</a></p>
+  </div>
 </footer>
 </body></html>"""
 
@@ -326,43 +328,275 @@ def build_page(p):
 
 
 def build_home():
-    cards = "".join(
-        f'<a class="card" href="/{p["slug"]}.html"><h3>{p["h1"]}</h3><p>{p["desc"][:120]}…</p></a>'
-        for p in PAGES
-    )
-    body = f"""
-<div class="hero">
-  <h1>{BRAND}: cuida tu próstata de forma natural</h1>
-  <p>Suplemento naturista formulado para mejorar el flujo urinario, reducir la inflamación prostática y devolverte noches de descanso sin interrupciones.</p>
-  <a class="cta" href="/eronex-para-que-sirve.html">Descubre para qué sirve Eronex</a>
-</div>
-<h2>¿Qué es {BRAND}?</h2>
-<p>{BRAND} es un suplemento natural diseñado para hombres que buscan una solución integral frente a los problemas urinarios asociados al agrandamiento de la próstata. Su fórmula combina palma enana americana, ortiga, semillas de calabaza, licopeno, zinc y selenio, ingredientes con décadas de respaldo científico en salud urinaria masculina.</p>
-<h2>Principales beneficios</h2>
-<ul>
-<li>Reduce la necesidad de orinar muchas veces en la noche.</li>
-<li>Mejora el flujo urinario y disminuye el goteo después de orinar.</li>
-<li>Aporta antioxidantes que protegen el tejido prostático.</li>
-<li>Fórmula naturista, bien tolerada y sin efectos secundarios relevantes.</li>
-</ul>
-<h2>Explora nuestras guías</h2>
-<div class="grid">{cards}</div>
-<h2>Recomendado para</h2>
-<p>Hombres mayores de 40 años con síntomas urinarios leves o moderados, personas con antecedentes familiares de problemas prostáticos, y quienes buscan un tratamiento natural para la próstata seguro y eficaz. Si presentas síntomas severos, consulta con un urólogo antes de iniciar cualquier suplementación.</p>
-<p><a class="cta" href="/tratamiento-natural-prostata.html">Guía de tratamiento natural</a></p>
-"""
     canonical = f"{SITE_URL}/"
+    title = f"Comprar {BRAND} al mejor precio - Suplemento natural para la próstata"
+    desc = f"{BRAND} es el suplemento naturista que alivia la inflamación prostática, mejora el flujo urinario y recupera la vitalidad masculina. Pídelo con 50% de descuento."
+    nav = nav_links("")
+    seo_links = "".join(f'<li><a href="/{p["slug"]}.html">{p["h1"]}</a></li>' for p in PAGES)
     schema = f"""<script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"WebSite","name":"{BRAND}","url":"{canonical}","inLanguage":"es"}}
+{{"@context":"https://schema.org","@type":"Product","name":"{BRAND}","description":"Suplemento natural para el cuidado de la próstata y la salud urinaria masculina.","brand":{{"@type":"Brand","name":"{BRAND}"}},"offers":{{"@type":"Offer","priceCurrency":"MXN","price":"690","availability":"https://schema.org/InStock","url":"{canonical}"}}}}
 </script>"""
-    return layout(
-        f"{BRAND} - Suplemento natural para la próstata y salud urinaria",
-        f"{BRAND} es un suplemento naturista que mejora el flujo urinario, alivia síntomas prostáticos y apoya la salud urinaria masculina. Descubre cómo funciona.",
-        "",
-        body,
-        canonical,
-        schema,
-    )
+    return f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:locale" content="es_ES">
+<link rel="stylesheet" href="/assets/style.css">
+{schema}
+</head>
+<body>
+<header class="site">
+  <div class="container row">
+    <a href="/" class="logo">[ {BRAND.upper()} ]</a>
+    <a href="#pedido" class="btn">Hacer pedido</a>
+  </div>
+</header>
+<nav class="main" aria-label="Guías SEO"><ul>{nav}</ul></nav>
+
+<section class="block1">
+  <div class="container">
+    <div class="block1-top">
+      <div class="block1__brand">[ {BRAND.upper()} ]</div>
+      <ul class="block1-top-list">
+        <li class="block1-top-item">Fórmula 100% de origen natural</li>
+        <li class="block1-top-item">Indicado para inflamación prostática aguda y crónica</li>
+        <li class="block1-top-item">Actúa en cualquier fase del proceso inflamatorio</li>
+      </ul>
+    </div>
+    <div class="block1-main">
+      <div class="hero-img">🌿</div>
+      <div>
+        <h1 class="block1-main-title"><span class="active-color">{BRAND}</span> ayuda a aliviar los síntomas de la prostatitis y a recuperar la potencia masculina</h1>
+        <h4 class="block1-main-subtitle">En un curso individual {BRAND} contribuye a:</h4>
+        <ul class="block1-main-list">
+          <li class="block1-main-item">
+            <p class="block1-main-text">Reducir la inflamación de la próstata de forma integral</p>
+            <p class="block1-main-text block1-main-text_light">(disminuye la congestión pélvica y normaliza el tamaño prostático)</p>
+          </li>
+          <li class="block1-main-item">
+            <p class="block1-main-text">Recuperar la erección y el deseo sexual de forma segura</p>
+            <p class="block1-main-text block1-main-text_light">(favorece la producción natural de testosterona y mejora la libido)</p>
+          </li>
+          <li class="block1-main-item">
+            <p class="block1-main-text">Consolidar los resultados por varios años con cursos repetidos</p>
+            <p class="block1-main-text block1-main-text_light">(ataca las causas de la inflamación y de la disfunción eréctil)</p>
+          </li>
+        </ul>
+        <div class="block1-bottom">
+          <a href="#pedido" class="btn">Hacer pedido</a>
+          <div class="block1-sale">
+            <span>Descuento de</span>
+            <span class="block1-sale-number">-50%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block2">
+  <div class="container">
+    <h2 class="title center">La próstata inflamada puede afectar seriamente la salud masculina</h2>
+    <p class="center muted">Datos aproximados según encuestas a urólogos y sexólogos:</p>
+    <ul class="block2-list">
+      <li class="block2-item">
+        <div class="block2-item-circle">👨</div>
+        <p class="block2-item-title">20 – 35 años</p>
+        <p class="block2-item-text block2-item-text_border">alrededor del 45% presenta signos de inflamación prostática</p>
+        <p class="block2-item-text">Consecuencia: impotencia en el 20% de los casos</p>
+      </li>
+      <li class="block2-item">
+        <div class="block2-item-circle">👨‍💼</div>
+        <p class="block2-item-title">30 – 50 años</p>
+        <p class="block2-item-text block2-item-text_border">aproximadamente el 75% tiene algún grado de prostatitis</p>
+        <p class="block2-item-text">Consecuencia: impotencia en el 40% de los casos</p>
+      </li>
+      <li class="block2-item">
+        <div class="block2-item-circle">👴</div>
+        <p class="block2-item-title">más de 50 años</p>
+        <p class="block2-item-text block2-item-text_border">hasta el 95% sufre inflamación de la próstata</p>
+        <p class="block2-item-text">Consecuencia: impotencia en el 80% de los casos</p>
+      </li>
+    </ul>
+    <div class="block2-bottom">
+      <h4 class="title" style="font-size:1.3rem">Combatir la disfunción eréctil sin tratar la próstata es un esfuerzo estéril.</h4>
+      <p>Al normalizar el tamaño de la glándula y eliminar la inflamación, la potencia suele restablecerse por sí sola en la mayoría de los casos. Atacar la causa es la estrategia más eficaz y duradera.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block3">
+  <div class="container">
+    <h2 class="title center">La fórmula natural de <span class="active-color">{BRAND}</span> ayuda con estos síntomas</h2>
+    <div class="block3-main">
+      <ul class="block3-list">
+        <li class="block3-item"><span class="list-title">Falta</span> de deseo sexual</li>
+        <li class="block3-item"><span class="list-title">Erección débil</span> o ausente</li>
+        <li class="block3-item"><span class="list-title">Eyaculación precoz</span></li>
+        <li class="block3-item"><span class="list-title">Retraso</span> en la respuesta eréctil tras la estimulación</li>
+        <li class="block3-item"><span class="list-title">Pérdida de energía</span> para una segunda relación</li>
+      </ul>
+      <div class="block3-center">💊</div>
+      <ul class="block3-list">
+        <li class="block3-item"><span class="list-title">Dolor o molestias</span> en la zona perineal, testicular e inguinal</li>
+        <li class="block3-item"><span class="list-title">Ardor</span> al orinar</li>
+        <li class="block3-item"><span class="list-title">Molestias</span> durante y después de la eyaculación</li>
+        <li class="block3-item"><span class="list-title">Sensación de vaciado incompleto</span> de la vejiga</li>
+        <li class="block3-item"><span class="list-title">Necesidad frecuente</span> de orinar, más de una vez cada dos horas</li>
+        <li class="block3-item"><span class="list-title">Nocturia</span> (despertares nocturnos para orinar)</li>
+      </ul>
+    </div>
+    <div class="center"><a href="#pedido" class="btn">Pedir con descuento</a></div>
+  </div>
+</section>
+
+<section class="block4">
+  <div class="container">
+    <h2 class="title center">¿Qué es la inflamación de la próstata y cómo impacta tu vida?</h2>
+    <p class="center" style="max-width:820px;margin:0 auto 1rem">La prostatitis no se limita a molestias uretrales: la glándula inflamada libera toxinas en la linfa y genera intoxicación progresiva. Esto se traduce en cansancio, bajo estado de ánimo, menor rendimiento y mayor susceptibilidad a otras enfermedades.</p>
+    <div class="block4-main">
+      <div class="block4-card healthy">
+        <div class="block4-card-icon">💚</div>
+        <h3>Glándula sana</h3>
+        <p class="muted">Tamaño normal, flujo urinario correcto, producción hormonal equilibrada y función sexual estable.</p>
+      </div>
+      <div class="block4-card inflamed">
+        <div class="block4-card-icon">🔥</div>
+        <h3>Glándula inflamada</h3>
+        <p class="muted">Aumento de tamaño, compresión uretral, dolor, problemas urinarios y disminución de la libido.</p>
+      </div>
+    </div>
+    <div class="block4-bottom">
+      <div class="block4-bottom-flex">
+        <div>Con la próstata inflamada, mantener una erección firme se vuelve complicado. La dieta, el ejercicio o los suplementos de testosterona tendrán solo un efecto pasajero si la raíz del problema no se resuelve.</div>
+        <div>Mientras la inflamación persista, la mayor parte de los esfuerzos y remedios para la potencia resultan ineficaces. Tratar la causa es la única vía para obtener resultados estables y duraderos.</div>
+      </div>
+      <h3 class="title" style="font-size:1.3rem">Recupera la salud masculina y siéntete renovado con un enfoque natural.</h3>
+      <a href="#pedido" class="btn">¡Empieza tu tratamiento hoy!</a>
+    </div>
+  </div>
+</section>
+
+<section class="block5">
+  <div class="container">
+    <h2 class="title center">Lo que dicen quienes ya probaron <span class="active-color">{BRAND}</span></h2>
+    <div class="block5-main">
+      <div class="testimonial">
+        <div class="testimonial-head">
+          <div class="testimonial-avatar">M</div>
+          <div>
+            <p class="testimonial-name">Martín, 42 años</p>
+            <p class="testimonial-meta">Prostatitis crónica</p>
+          </div>
+        </div>
+        <p>Durante un año tuve fatiga constante y pérdida del deseo sexual. Probé vitaminas y antibióticos, pero los resultados fueron temporales. Con {BRAND} noté mejoras en un mes: desaparecieron las molestias al orinar y recuperé mi energía y mi vida en pareja.</p>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-head">
+          <div class="testimonial-avatar">R</div>
+          <div>
+            <p class="testimonial-name">Roberto, 56 años</p>
+            <p class="testimonial-meta">Hiperplasia prostática benigna</p>
+          </div>
+        </div>
+        <p>Me despertaba tres o cuatro veces cada noche para orinar. Después de seis semanas tomando {BRAND} duermo de corrido y el chorro urinario es mucho más firme. Mi urólogo confirmó la mejoría en los controles.</p>
+      </div>
+      <div class="testimonial">
+        <div class="testimonial-head">
+          <div class="testimonial-avatar">J</div>
+          <div>
+            <p class="testimonial-name">Javier, 38 años</p>
+            <p class="testimonial-meta">Molestias urinarias recurrentes</p>
+          </div>
+        </div>
+        <p>Siempre preferí opciones naturales antes de tomar fármacos. {BRAND} me dio justo lo que buscaba: ingredientes herbales, sin efectos secundarios y con resultados reales en pocas semanas. Ya lo recomendé a mis amigos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block6">
+  <div class="container">
+    <h2 class="title center">Composición natural con respaldo botánico</h2>
+    <p class="center muted">Cada cápsula combina extractos vegetales estandarizados y micronutrientes clave.</p>
+    <div class="compo-grid">
+      <div class="compo-card"><div class="compo-icon">🌴</div><h3>Palma enana americana</h3><p>Reduce la inflamación y modula la enzima 5-alfa reductasa.</p></div>
+      <div class="compo-card"><div class="compo-icon">🌿</div><h3>Ortiga mayor</h3><p>Favorece el flujo urinario y alivia las molestias obstructivas.</p></div>
+      <div class="compo-card"><div class="compo-icon">🎃</div><h3>Semilla de calabaza</h3><p>Protege el tejido prostático y mejora la función vesical.</p></div>
+      <div class="compo-card"><div class="compo-icon">🍅</div><h3>Licopeno</h3><p>Antioxidante natural que combate el estrés oxidativo celular.</p></div>
+      <div class="compo-card"><div class="compo-icon">⚡</div><h3>Zinc</h3><p>Mineral esencial para la producción hormonal y la potencia.</p></div>
+      <div class="compo-card"><div class="compo-icon">🛡️</div><h3>Selenio y vitamina E</h3><p>Escudo antioxidante y apoyo a la salud del sistema urinario.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="pedido">
+  <div class="container order-grid">
+    <div class="price-box">
+      <h2 class="title" style="color:#fff">Pide {BRAND} ahora con 50% de descuento</h2>
+      <p>Envío a todo el país · Pago contra entrega disponible · Garantía de autenticidad del fabricante.</p>
+      <p><span class="price-old">$1380</span></p>
+      <p><span class="price-new">$690 MXN</span></p>
+      <p class="muted" style="color:#e6fff5">Oferta por tiempo limitado mientras dure el stock.</p>
+    </div>
+    <form class="order-form" action="/gracias.html" method="get" onsubmit="return validateOrder(this)">
+      <h3 style="margin-top:0">Completa tus datos</h3>
+      <label for="name">Nombre completo</label>
+      <input type="text" id="name" name="name" required minlength="2" placeholder="Tu nombre">
+      <label for="phone">Teléfono</label>
+      <input type="tel" id="phone" name="phone" required pattern="[0-9 +()-]{{7,20}}" placeholder="Ej. 55 1234 5678">
+      <label for="qty">Presentación</label>
+      <select id="qty" name="qty">
+        <option value="1">1 frasco - $690</option>
+        <option value="2">2 frascos - $1240 (ahorra 10%)</option>
+        <option value="3">3 frascos - $1720 (ahorra 17%)</option>
+      </select>
+      <button type="submit" class="btn">Enviar pedido</button>
+      <p class="muted" style="font-size:.8rem;margin:.8rem 0 0">Al enviar aceptas que te contactemos para confirmar los datos del envío.</p>
+    </form>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="container" style="max-width:820px">
+    <h2 class="title center">Preguntas frecuentes</h2>
+    <details><summary>¿Cómo se toma {BRAND}?</summary><p>La dosis habitual es 1 a 2 cápsulas al día con las comidas principales, durante 4 a 8 semanas. Consulta las indicaciones del envase y ajusta con tu profesional de la salud.</p></details>
+    <details><summary>¿Tiene efectos secundarios?</summary><p>Al ser una fórmula botánica, la tolerancia es muy buena. En casos aislados pueden presentarse molestias digestivas leves que se corrigen tomando el producto con alimentos.</p></details>
+    <details><summary>¿Dónde se fabrica?</summary><p>{BRAND} se produce en instalaciones certificadas que cumplen con buenas prácticas de manufactura y control de calidad.</p></details>
+    <details><summary>¿Cuánto tarda el envío?</summary><p>Entre 2 y 5 días hábiles según tu localidad. El equipo de atención al cliente te contactará para confirmar el pedido y dirección.</p></details>
+  </div>
+</section>
+
+<section class="seo-cluster">
+  <div class="container">
+    <h2 class="title center">Guías completas sobre salud prostática</h2>
+    <ul>{seo_links}</ul>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="container">
+    <p>© {YEAR} {BRAND} · Información con fines educativos · Consulta siempre a un profesional de la salud.</p>
+    <p><a href="/sitemap.xml">Sitemap</a> · <a href="/robots.txt">robots.txt</a></p>
+  </div>
+</footer>
+<script>
+function validateOrder(f){{
+  if(!f.name.value.trim()){{alert('Introduce tu nombre correctamente');return false;}}
+  if(!/^[0-9 +()-]{{7,20}}$/.test(f.phone.value)){{alert('Teléfono no válido');return false;}}
+  return true;
+}}
+</script>
+</body></html>"""
 
 
 def build_sitemap():
@@ -382,7 +616,7 @@ def build_robots():
 def main():
     out = pathlib.Path(__file__).parent
     (out / "assets").mkdir(exist_ok=True)
-    (out / "assets" / "style.css").write_text(CSS, encoding="utf-8")
+    # CSS is hand-maintained at assets/style.css — do not overwrite from generator.
     (out / "index.html").write_text(build_home(), encoding="utf-8")
     for p in PAGES:
         (out / f"{p['slug']}.html").write_text(build_page(p), encoding="utf-8")
