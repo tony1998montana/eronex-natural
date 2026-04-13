@@ -15,12 +15,12 @@ html = SRC.read_text(encoding="utf-8")
 # 1. Remove all <script>...</script> blocks
 html = re.sub(r"<script[\s\S]*?</script>", "", html, flags=re.I)
 # remove preconnect to everad
-html = re.sub(r'<link[^>]*everad[^>]*>', '', html, flags=re.I)
+html = re.sub(r'<link[^>]*rel=["\']?preconnect["\']?[^>]*everad[^>]*>', '', html, flags=re.I)
 
 # 2. Rewrite asset URLs: everad CDN → local
 CDN = r"(https?:)?//everad-commander-prod\.b-cdn\.net/26265_e1d47920-ed8e-4ca0-9fca-a148704c19e9"
 html = re.sub(CDN + r"/img/", "/assets/img/", html)
-html = re.sub(CDN + r"/css/style\.min\.css", "/assets/style.min.css", html)
+html = re.sub(CDN + r"/css/style\.min\.css", "/assets/css/style.min.css", html)
 html = re.sub(CDN + r"/favicon\.ico", "/assets/favicon.ico", html)
 html = re.sub(CDN + r"/?", "/assets/", html)
 # any remaining references to everad → local
